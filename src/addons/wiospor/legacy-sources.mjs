@@ -12,21 +12,34 @@ const SOURCES = [
   { key: 'kralsportshd', name: 'KralSporHD' }
 ];
 
-function norm(s) { return String(s || '').toLowerCase().replaceAll('ı','i').replaceAll('ğ','g').replaceAll('ü','u').replaceAll('ş','s').replaceAll('ö','o').replaceAll('ç','c').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b(?:1080p|720p|480p|360p|fhd|uhd|hd|sd|4k|50fps|60fps|7\/24|24\/7)\b/g, ' ').replace(/\bsports\b/g, 'sport').replace(/[^a-z0-9]+/g, ' ').trim(); }
+function norm(s) {
+  return String(s || '').toLowerCase()
+    .replaceAll('ı','i').replaceAll('ğ','g').replaceAll('ü','u').replaceAll('ş','s').replaceAll('ö','o').replaceAll('ç','c')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\b(?:1080p|720p|480p|360p|fhd|uhd|hd|sd|4k|50fps|60fps|7\/24|24\/7)\b/g, ' ')
+    .replace(/\bsports\b/g, 'sport')
+    .replace(/\b(turkey|turkiye|turk)\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+}
 function compact(s) { return norm(s).replace(/\s+/g, ''); }
 function nums(s) { return [...norm(s).matchAll(/\b([0-9]+)\b/g)].map(x => x[1]); }
 function channelBrand(value) {
-  const combined = ` ${compact(value)} `;
-  if (combined.includes('ssportplus') || combined.includes('ssport+')) return 'ssportplus';
-  if (combined.includes('ssport') || combined.includes('mavispor') || combined.includes(' ss ') || combined.includes(' ss2 ')) return 'ssport';
-  if (combined.includes('smartspor') || combined.includes('sporsmart')) return 'smartspor';
-  if (combined.includes('bein') || combined.includes('morspor') || combined.includes('patron') || combined.includes('ligtv') || combined.includes(' bs1 ') || combined.includes(' b1 ')) return 'bein';
-  if (combined.includes('tivibu') || combined.includes('turuncuspor') || combined.includes(' t1 ') || combined.includes(' t2 ')) return 'tivibu';
-  if (combined.includes('tabii') || combined.includes('yesilspor') || combined.includes(' ex1 ')) return 'tabii';
-  if (combined.includes('exxen') || combined.includes('sarispor')) return 'exxen';
-  if (combined.includes('eurosport') || combined.includes(' eu1 ') || combined.includes(' eu2 ')) return 'eurosport';
-  if (combined.includes('trtspor') || combined.includes('trt1') || combined.includes('trt')) return 'trt';
-  if (combined.includes('aspor')) return 'aspor';
+  const n = ` ${norm(value)} `;
+  if (n.includes(' ssport plus ') || n.includes(' s sport plus ') || n.includes(' ssportplus ')) return 'ssportplus';
+  if (n.includes(' s sport ') || n.includes(' ssport ') || n.includes(' mavi spor ') || n.includes(' ss ') || n.includes(' ss1 ') || n.includes(' ss2 ')) return 'ssport';
+  if (n.includes(' cbs ') || n.includes(' cbssn ')) return 'cbs';
+  if (n.includes(' smart sport ') || n.includes(' sport smart ') || n.includes(' smartspor ') || n.includes(' sporsmart ')) return 'smartspor';
+  if (n.includes(' bein ') || n.includes(' mor spor ') || n.includes(' morspor ') || n.includes(' patron ') || n.includes(' ligtv ') || n.includes(' bs1 ') || n.includes(' b1 ')) return 'bein';
+  if (n.includes(' tivibu ') || n.includes(' turuncu spor ') || n.includes(' turuncuspor ') || n.includes(' t1 ') || n.includes(' t2 ')) return 'tivibu';
+  if (n.includes(' tabii ') || n.includes(' yesil spor ') || n.includes(' yesilspor ') || n.includes(' ex1 ')) return 'tabii';
+  if (n.includes(' exxen ') || n.includes(' sari spor ') || n.includes(' sarispor ')) return 'exxen';
+  if (n.includes(' eurosport ') || n.includes(' euro sport ') || n.includes(' eu1 ') || n.includes(' eu2 ')) return 'eurosport';
+  if (n.includes(' trt sport ') || n.includes(' trt1 ') || n.includes(' trt spor ') || n.includes(' trt ')) return 'trt';
+  if (n.includes(' a sport ') || n.includes(' aspor ')) return 'aspor';
+  if (n.includes(' alkass ') || n.includes(' al kass ')) return 'alkass';
+  if (n.includes(' movistar ')) return 'movistar';
+  if (n.includes(' showtime ')) return 'showtime';
+  if (n.includes(' starz ')) return 'starz';
   return '';
 }
 
@@ -36,13 +49,18 @@ function matches(channel, row) {
   const rowBrand = channelBrand(rowText);
 
   if (targetBrand && rowBrand && targetBrand !== rowBrand) return false;
-  if (targetBrand === 'bein' && /tivibu|ssport|s sport|euro|tabii|exxen|smart|trt|aspor|t1|t2|ss|eu1/i.test(rowText)) return false;
-  if (targetBrand === 'ssport' && /tivibu|bein|euro|tabii|exxen|smart|trt|aspor|t1|b1|ex1/i.test(rowText)) return false;
-  if (targetBrand === 'tivibu' && /bein|ssport|s sport|euro|tabii|exxen|smart|trt|aspor|b1|ss|ex1/i.test(rowText)) return false;
-  if (targetBrand === 'tabii' && /bein|ssport|s sport|euro|tivibu|exxen|smart|aspor|b1|ss|t1/i.test(rowText)) return false;
-  if (targetBrand === 'exxen' && /bein|ssport|s sport|euro|tivibu|tabii|smart|aspor|b1|ss|t1/i.test(rowText)) return false;
+  if (targetBrand === 'bein' && /tivibu|ssport|s sport|euro|tabii|exxen|smart|trt|aspor|cbs|alkass| t1 | t2 | ss | eu1 /i.test(rowText)) return false;
+  if (targetBrand === 'ssport' && /tivibu|bein|euro|tabii|exxen|smart|trt|aspor|cbs|alkass| t1 | b1 | ex1 /i.test(rowText)) return false;
+  if (targetBrand === 'tivibu' && /bein|ssport|s sport|euro|tabii|exxen|smart|trt|aspor|cbs|alkass| b1 | ss | ex1 /i.test(rowText)) return false;
+  if (targetBrand === 'tabii' && /bein|ssport|s sport|euro|tivibu|exxen|smart|aspor|cbs|alkass| b1 | ss | t1 /i.test(rowText)) return false;
+  if (targetBrand === 'exxen' && /bein|ssport|s sport|euro|tivibu|tabii|smart|aspor|cbs|alkass| b1 | ss | t1 /i.test(rowText)) return false;
+  if (targetBrand === 'aspor' && /arena|diema|nova|prima|magenta|tva|alkass|dubai|sporttv/i.test(rowText)) return false;
 
-  const candidates = [row?.title, row?.id, `${row?.title || ''} ${row?.id || ''}`].filter(Boolean);
+  const targetId = channel?.id || '';
+  if (targetId === 'ulusal_star' && /movistar|starz/i.test(rowText)) return false;
+  if (targetId === 'ulusal_show' && /showtime/i.test(rowText)) return false;
+
+  const candidates = [row?.title, row?.name, row?.id, `${row?.title || ''} ${row?.id || ''}`].filter(Boolean);
   const targets = [channel?.standardTitle, ...(channel?.aliases || [])].filter(Boolean);
 
   for (const c of candidates) {
@@ -54,7 +72,7 @@ function matches(channel, row) {
     for (const t of targets) {
       const isTargetHaber = /haber/i.test(t);
       const isTargetMax = /max/i.test(t);
-      if (isCandHaber !== isTargetHaber || isCandMax !== isTargetMax) continue;
+      if (isTargetHaber !== isCandHaber || isTargetMax !== isCandMax) continue;
 
       const tt = compact(t); if (!tt) continue;
       const tnum = nums(t).at(-1);
@@ -64,7 +82,12 @@ function matches(channel, row) {
       if (!tnum && cnum && !['1', '24', '7'].includes(cnum)) continue;
 
       if (cc === tt) return true;
-      if (Math.min(cc.length, tt.length) >= 4 && (tt.includes(cc) || cc.includes(tt))) return true;
+      if (tt.length >= 5) {
+        if (cc.startsWith(tt) || cc.endsWith(tt)) return true;
+        const normC = ` ${norm(c)} `;
+        const normT = ` ${norm(t)} `;
+        if (normC.includes(normT)) return true;
+      }
     }
   }
   return false;
@@ -835,8 +858,136 @@ async function leotv(wioChannel) {
   }
 }
 
+
+let zliveChannels = null, zliveAt = 0;
+async function loadZliveChannels() {
+  if (zliveChannels && Date.now() - zliveAt < 15 * 60_000) return zliveChannels;
+  try {
+    const r = await fetch('https://iptv.zlive.st/channels.json', { headers: { 'User-Agent': UA, Referer: 'https://zlive.st/' }, signal: AbortSignal.timeout(8000) });
+    if (r.ok) {
+      const list = await r.json();
+      if (Array.isArray(list) && list.length) { zliveChannels = list; zliveAt = Date.now(); return list; }
+    }
+  } catch {}
+  return [];
+}
+async function zlive(wioChannel) {
+  try {
+    const list = await loadZliveChannels();
+    const matched = list.filter(c => matches(wioChannel, { id: c.id, title: c.name, name: c.name }));
+    if (!matched.length) return [];
+    const isTurkishTarget = /^(mor|mavi|turuncu|yesil|sari|ulusal)/.test(wioChannel?.id || '');
+    const sorted = isTurkishTarget ? matched.sort((a, b) => (/turk|tr/i.test(b.name || b.id) ? 1 : 0) - (/turk|tr/i.test(a.name || a.id) ? 1 : 0)) : matched;
+    const out = [];
+    for (const ch of sorted.slice(0, 2)) {
+      const streamUrl = `https://iptv.zlive.st/live/${encodeURIComponent(ch.id)}.m3u8`;
+      out.push(stream('ZLive', wioChannel.name, streamUrl, 'https://zlive.st/', { 'User-Agent': UA, Referer: 'https://zlive.st/', Origin: 'https://zlive.st' }));
+    }
+    return out;
+  } catch { return []; }
+}
+
+let matchoraChannels = null, matchoraAt = 0;
+async function loadMatchoraChannels() {
+  if (matchoraChannels && Date.now() - matchoraAt < 15 * 60_000) return matchoraChannels;
+  try {
+    const r = await fetch('https://matchora.pro/channels', { headers: { 'User-Agent': UA, Referer: 'https://matchora.pro/' }, signal: AbortSignal.timeout(10000) });
+    if (r.ok) {
+      const html = await r.text();
+      const rows = [];
+      for (const m of html.matchAll(/href=["']\/channel\/([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+        const id = m[1], title = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        if (id && title) rows.push({ id, title, name: title });
+      }
+      if (rows.length) { matchoraChannels = rows; matchoraAt = Date.now(); return rows; }
+    }
+  } catch {}
+  return [];
+}
+async function matchora(wioChannel) {
+  try {
+    const list = await loadMatchoraChannels();
+    const matched = list.filter(c => matches(wioChannel, c));
+    if (!matched.length) return [];
+    const isTurkishTarget = /^(mor|mavi|turuncu|yesil|sari|ulusal)/.test(wioChannel?.id || '');
+    const sorted = isTurkishTarget ? matched.sort((a, b) => (b.title.includes('🇹🇷') || /turk/i.test(b.title) ? 1 : 0) - (a.title.includes('🇹🇷') || /turk/i.test(a.title) ? 1 : 0)) : matched;
+    const out = [];
+    for (const ch of sorted.slice(0, 2)) {
+      try {
+        const embedUrl = `https://matchora.pro/embed/channel/${ch.id}`;
+        const embedRes = await fetch(embedUrl, { headers: { 'User-Agent': UA, Referer: 'https://matchora.pro/channels' }, signal: AbortSignal.timeout(6000) });
+        if (!embedRes.ok) continue;
+        const html = await embedRes.text();
+        const pp = html.match(/PP\s*=\s*['"]([^'"]+)['"]/)?.[1];
+        if (!pp) continue;
+        const playRes = await fetch(`https://matchora.pro/api/play/${ch.id}?pp=${encodeURIComponent(pp)}`, { headers: { 'User-Agent': UA, Referer: embedUrl, Origin: 'https://matchora.pro' }, signal: AbortSignal.timeout(6000) });
+        if (!playRes.ok) continue;
+        const playJson = await playRes.json();
+        const streamUrl = playJson?.url || '';
+        if (streamUrl && http(streamUrl)) {
+          out.push(stream('Matchora', wioChannel.name, streamUrl, 'https://matchora.pro/', { 'User-Agent': UA, Referer: 'https://matchora.pro/', Origin: 'https://matchora.pro' }));
+        }
+      } catch {}
+    }
+    return out;
+  } catch { return []; }
+}
+
+let ondemandChannels = null, ondemandAt = 0;
+async function loadOnDemandChannels() {
+  if (ondemandChannels && Date.now() - ondemandAt < 15 * 60_000) return ondemandChannels;
+  try {
+    const r = await fetch('https://ondemand.st/papi/tv-list', { headers: { 'User-Agent': UA, Referer: 'https://ondemand.st/' }, signal: AbortSignal.timeout(8000) });
+    if (r.ok) {
+      const json = await r.json();
+      const list = Array.isArray(json?.channels) ? json.channels : Array.isArray(json) ? json : [];
+      if (list.length) { ondemandChannels = list; ondemandAt = Date.now(); return list; }
+    }
+  } catch {}
+  return [];
+}
+async function ondemand(wioChannel) {
+  try {
+    const list = await loadOnDemandChannels();
+    const matched = list.filter(c => matches(wioChannel, { id: c.id, title: c.name, name: c.name }));
+    if (!matched.length) return [];
+    const isTurkishTarget = /^(mor|mavi|turuncu|yesil|sari|ulusal)/.test(wioChannel?.id || '');
+    const sorted = isTurkishTarget ? matched.sort((a, b) => ((b.country === 'tr' || /turk/i.test(b.name)) ? 1 : 0) - ((a.country === 'tr' || /turk/i.test(a.name)) ? 1 : 0)) : matched;
+    const out = [];
+    for (const ch of sorted.slice(0, 2)) {
+      try {
+        const tokenRes = await fetch('https://damitv.st/papi/ch-token', { headers: { 'User-Agent': UA, Referer: `https://damitv.st/player/hls/?v=542&url=%2Fc%2F${ch.id}.m3u8` }, signal: AbortSignal.timeout(6000) });
+        if (!tokenRes.ok) continue;
+        const { tk, e } = await tokenRes.json();
+        if (!tk || !e) continue;
+        const streamUrl = `https://damitv.st/c/${ch.id}.m3u8?ct=${tk}&e=${e}`;
+        out.push(stream('OnDemand', wioChannel.name, streamUrl, 'https://damitv.st/', { 'User-Agent': UA, Referer: `https://damitv.st/player/hls/?v=542&url=%2Fc%2F${ch.id}.m3u8`, Origin: 'https://damitv.st' }));
+      } catch {}
+    }
+    return out;
+  } catch { return []; }
+}
+
 export async function getLegacyStreams(wioChannel) {
-  const settled = await Promise.allSettled([domates(wioChannel), inatBox(wioChannel), patron(wioChannel), vion(wioChannel), jest(wioChannel), papaz(wioChannel), cifd2m(wioChannel), atomspor(wioChannel), newtv(wioChannel), beyazelma(wioChannel), leotv(wioChannel), ...SOURCES.map(source => genericSource(source, wioChannel))]);
-  const out = []; for (const item of settled) if (item.status === 'fulfilled') out.push(...item.value);
-  const seen = new Set(); return out.filter(x => x.url && !seen.has(x.url) && seen.add(x.url));
+  const settled = await Promise.allSettled([
+    domates(wioChannel),
+    inatBox(wioChannel),
+    patron(wioChannel),
+    vion(wioChannel),
+    jest(wioChannel),
+    papaz(wioChannel),
+    cifd2m(wioChannel),
+    atomspor(wioChannel),
+    newtv(wioChannel),
+    beyazelma(wioChannel),
+    leotv(wioChannel),
+    zlive(wioChannel),
+    matchora(wioChannel),
+    ondemand(wioChannel),
+    ...SOURCES.map(source => genericSource(source, wioChannel))
+  ]);
+  const out = [];
+  for (const item of settled) if (item.status === 'fulfilled') out.push(...item.value);
+  const seen = new Set();
+  return out.filter(x => x.url && !seen.has(x.url) && seen.add(x.url));
 }
