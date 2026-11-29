@@ -968,26 +968,40 @@ async function ondemand(wioChannel) {
   } catch { return []; }
 }
 
+function streamPriority(s) {
+  const name = String(s?.name || '').toLowerCase();
+  if (name.includes('zlive')) return 100;
+  if (name.includes('çifd2m') || name.includes('cifd2m')) return 95;
+  if (name.includes('mien')) return 90;
+  if (name.includes('patron')) return 85;
+  if (name.includes('jest')) return 80;
+  if (name.includes('ondemand')) return 75;
+  if (name.includes('matchora')) return 70;
+  if (name.includes('atom')) return 65;
+  return 40;
+}
+
 export async function getLegacyStreams(wioChannel) {
   const settled = await Promise.allSettled([
-    domates(wioChannel),
-    inatBox(wioChannel),
-    patron(wioChannel),
-    vion(wioChannel),
-    jest(wioChannel),
-    papaz(wioChannel),
+    zlive(wioChannel),
     cifd2m(wioChannel),
+    vion(wioChannel),
+    patron(wioChannel),
+    jest(wioChannel),
+    ondemand(wioChannel),
+    matchora(wioChannel),
     atomspor(wioChannel),
     newtv(wioChannel),
     beyazelma(wioChannel),
     leotv(wioChannel),
-    zlive(wioChannel),
-    matchora(wioChannel),
-    ondemand(wioChannel),
+    papaz(wioChannel),
+    domates(wioChannel),
+    inatBox(wioChannel),
     ...SOURCES.map(source => genericSource(source, wioChannel))
   ]);
   const out = [];
   for (const item of settled) if (item.status === 'fulfilled') out.push(...item.value);
   const seen = new Set();
-  return out.filter(x => x.url && !seen.has(x.url) && seen.add(x.url));
+  const unique = out.filter(x => x.url && !seen.has(x.url) && seen.add(x.url));
+  return unique.sort((a, b) => streamPriority(b) - streamPriority(a));
 }

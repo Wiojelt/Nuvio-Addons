@@ -346,4 +346,22 @@ test('HDFilmCehennemi provider searches and extracts embed stream', async () => 
   assert.equal(streams[0].format, 'video');
 });
 
+test('SuperFilmIzle, FilmIzyon, HDFilmDelisi, PowerSinema, AnimeciX, ÇizgiMax providers export valid Nuvio getStreams', async () => {
+  const newProviders = [
+    'providers/wiosinema-superfilmizle.js',
+    'providers/wiosinema-filmizyon.js',
+    'providers/wiosinema-hdfilmdelisi.js',
+    'providers/wiosinema-powersinema.js',
+    'providers/wiosinema-animecix.js',
+    'providers/wiosinema-cizgimax.js'
+  ];
+  for (const p of newProviders) {
+    const provider = await loadProvider(p, async () => response({ ok: false }));
+    assert.equal(typeof provider.getStreams, 'function', `${p} must export getStreams function`);
+    const res = await provider.getStreams(550, 'movie', null, null);
+    assert.ok(Array.isArray(res), `${p} getStreams must return an array`);
+  }
+});
+
+
 

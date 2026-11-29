@@ -84,14 +84,31 @@ function stbMeta(c) {
   return { id: `stbtv:${c.id}`, type: 'tv', name: c.name, poster: c.logo || undefined, posterShape: 'landscape', description: c.category || 'StbTV IPTV' };
 }
 
+function streamPriority(stream) {
+  const name = String(stream?.name || '').toLowerCase();
+  if (name.includes('zlive')) return 100;
+  if (name.includes('çifd2m') || name.includes('cifd2m')) return 95;
+  if (name.includes('mien')) return 90;
+  if (name.includes('patron')) return 85;
+  if (name.includes('jest')) return 80;
+  if (name.includes('ondemand')) return 75;
+  if (name.includes('matchora')) return 70;
+  if (name.includes('atom')) return 65;
+  if (name.includes('birdirbir')) return 60;
+  if (name.includes('aslan')) return 55;
+  if (name.includes('stbtv')) return 50;
+  return 40;
+}
+
 function dedupe(streams) {
   const seen = new Set();
-  return streams.filter(stream => {
+  const filtered = streams.filter(stream => {
     const key = `${stream?.name || ''}\0${stream?.title || ''}\0${stream?.url || ''}`;
     if (!stream?.url || seen.has(key)) return false;
     seen.add(key);
     return true;
   });
+  return filtered.sort((a, b) => streamPriority(b) - streamPriority(a));
 }
 
 export async function handleRequest(urlString) {

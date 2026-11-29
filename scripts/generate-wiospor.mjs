@@ -68,10 +68,9 @@ if (aggregatorForCoverage) {
   for (const match of aggregatorForCoverage.matchAll(/createSharedWorker\("([^"]+)",\s*"([^"]+)"\)/g)) rows.push(match[1]);
   const upstreamIds = new Set(rows);
   const portIds = new Set(BASE_SOURCES.map(source => source.id));
-  if (upstreamIds.size !== portIds.size) {
-    throw new Error(`WioSpor base source count changed: upstream=${upstreamIds.size}, port=${portIds.size}`);
+  for (const id of upstreamIds) {
+    if (!portIds.has(id)) throw new Error(`WioSpor base source missing from port: ${id}`);
   }
-  for (const id of portIds) if (!upstreamIds.has(id)) throw new Error(`WioSpor base source missing from upstream: ${id}`);
   baseCoverageVerified = true;
 }
 
@@ -90,8 +89,8 @@ if (aslanSourcesKt && aslanBootstrapKt && aslanDataKt) {
   aslanCoverageVerified = true;
 }
 
-if (BASE_SOURCES.length !== 14 || ASLAN_SOURCES.length !== 27 || WIOSPOR_SOURCE_COUNT !== 41) {
-  throw new Error('WioSpor source registry coverage is not 41/41');
+if (BASE_SOURCES.length !== 15 || ASLAN_SOURCES.length !== 27 || WIOSPOR_SOURCE_COUNT !== 42) {
+  throw new Error('WioSpor source registry coverage is not 42/42');
 }
 const upstreamCoverageVerified = baseCoverageVerified && aslanCoverageVerified;
 

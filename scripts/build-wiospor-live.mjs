@@ -80,10 +80,26 @@ function looksPlayable(url) {
       || /(?:^|[?&])format=[^&]*(?:m3u8|mpd)/i.test(value);
   } catch { return false; }
 }
+function streamPriority(stream) {
+  const name = String(stream?.name || '').toLowerCase();
+  if (name.includes('zlive')) return 100;
+  if (name.includes('çifd2m') || name.includes('cifd2m')) return 95;
+  if (name.includes('mien')) return 90;
+  if (name.includes('patron')) return 85;
+  if (name.includes('jest')) return 80;
+  if (name.includes('ondemand')) return 75;
+  if (name.includes('matchora')) return 70;
+  if (name.includes('atom')) return 65;
+  if (name.includes('birdirbir')) return 60;
+  if (name.includes('aslan')) return 55;
+  if (name.includes('stbtv')) return 50;
+  return 40;
+}
+
 function validStreams(streams) {
   if (!Array.isArray(streams)) return [];
   const seen = new Set();
-  return streams.filter(stream => {
+  const filtered = streams.filter(stream => {
     const url = String(stream?.url || '');
     const key = `${stream?.name || ''}\0${stream?.title || ''}\0${url}`;
     const bypass = String(stream?.name || '').startsWith('Birdirbir •') || String(stream?.name || '').includes('StbTV');
@@ -91,6 +107,7 @@ function validStreams(streams) {
     seen.add(key);
     return true;
   });
+  return filtered.sort((a, b) => streamPriority(b) - streamPriority(a));
 }
 
 await fs.rm(path.join(root, 'dist-live'), { recursive: true, force: true });
