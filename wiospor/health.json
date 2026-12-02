@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-02T09:28:15.706Z",
+  "channelCount": 38,
+  "sourceCount": 42,
+  "aslanSourceCount": 27,
+  "birdirbirChannelCount": 77,
+  "birdirbirPanelCount": 4,
+  "birdirbirPanelCounts": {
+    "Spor20x": 751,
+    "8kGold": 529,
+    "Eagle": 121,
+    "WorldSport": 308
+  },
+  "birdirbirStreamCount": 1709,
+  "sourceCoverage": "42/42",
+  "channelsWithStreams": 38,
+  "freshChannels": 38,
+  "staleFallbackChannels": 0,
+  "streamCount": 2602,
+  "hosting": "github-raw-live-branch"
+}
