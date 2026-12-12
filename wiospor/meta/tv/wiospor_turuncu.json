@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "id": "wiospor_turuncu",
+    "type": "tv",
+    "name": "🟠 Turuncu Spor",
+    "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/turuncu.png",
+    "posterShape": "landscape",
+    "description": "Tivibu Spor"
+  }
+}
