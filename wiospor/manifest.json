@@ -1,0 +1,36 @@
+{
+  "id": "community.wiojelt.wiospor",
+  "version": "0.7.0",
+  "name": "WioSpor",
+  "description": "WioSpor canlı kanal kataloğu.",
+  "resources": [
+    "catalog",
+    "meta",
+    "stream"
+  ],
+  "types": [
+    "tv"
+  ],
+  "catalogs": [
+    {
+      "type": "tv",
+      "id": "wiospor-live",
+      "name": "WioSpor Canlı"
+    },
+    {
+      "type": "tv",
+      "id": "birdirbir-live",
+      "name": "Birdirbir IPTV"
+    },
+    {
+      "type": "tv",
+      "id": "stbtv-live",
+      "name": "StbTV Canlı"
+    }
+  ],
+  "idPrefixes": [
+    "wiospor_",
+    "birdirbir_",
+    "stbtv_"
+  ]
+}

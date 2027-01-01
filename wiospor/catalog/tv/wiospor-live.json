@@ -1,0 +1,308 @@
+{
+  "metas": [
+    {
+      "id": "wiospor_mor_1",
+      "type": "tv",
+      "name": "🟣 Mor Spor 1",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/mor_1.png",
+      "posterShape": "landscape",
+      "description": "beIN Sports 1"
+    },
+    {
+      "id": "wiospor_mor_1_4k",
+      "type": "tv",
+      "name": "🟣 Mor Spor 1 4K",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/mor_1.png",
+      "posterShape": "landscape",
+      "description": "beIN Sports 1 4K"
+    },
+    {
+      "id": "wiospor_mor_2",
+      "type": "tv",
+      "name": "🟣 Mor Spor 2",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/mor_2.png",
+      "posterShape": "landscape",
+      "description": "beIN Sports 2"
+    },
+    {
+      "id": "wiospor_mor_3",
+      "type": "tv",
+      "name": "🟣 Mor Spor 3",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/mor_3.png",
+      "posterShape": "landscape",
+      "description": "beIN Sports 3"
+    },
+    {
+      "id": "wiospor_mor_4",
+      "type": "tv",
+      "name": "🟣 Mor Spor 4",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/mor_4.png",
+      "posterShape": "landscape",
+      "description": "beIN Sports 4"
+    },
+    {
+      "id": "wiospor_mor_5",
+      "type": "tv",
+      "name": "🟣 Mor Spor 5",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/mor_5.png",
+      "posterShape": "landscape",
+      "description": "beIN Sports 5"
+    },
+    {
+      "id": "wiospor_mor_max_1",
+      "type": "tv",
+      "name": "🟣 Mor Spor Max 1",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/mor_max_1.png",
+      "posterShape": "landscape",
+      "description": "beIN Sports Max 1"
+    },
+    {
+      "id": "wiospor_mor_max_2",
+      "type": "tv",
+      "name": "🟣 Mor Spor Max 2",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/mor_max_2.png",
+      "posterShape": "landscape",
+      "description": "beIN Sports Max 2"
+    },
+    {
+      "id": "wiospor_mor_haber",
+      "type": "tv",
+      "name": "🟣 Mor Spor Haber",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/mor_haber.png",
+      "posterShape": "landscape",
+      "description": "beIN Sports Haber"
+    },
+    {
+      "id": "wiospor_yesil",
+      "type": "tv",
+      "name": "🟢 Yeşil Spor",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/yesil.png",
+      "posterShape": "landscape",
+      "description": "tabii Spor"
+    },
+    {
+      "id": "wiospor_yesil_1",
+      "type": "tv",
+      "name": "🟢 Yeşil Spor 1",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/yesil_1.png",
+      "posterShape": "landscape",
+      "description": "tabii Spor 1"
+    },
+    {
+      "id": "wiospor_yesil_2",
+      "type": "tv",
+      "name": "🟢 Yeşil Spor 2",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/yesil_2.png",
+      "posterShape": "landscape",
+      "description": "tabii Spor 2"
+    },
+    {
+      "id": "wiospor_yesil_3",
+      "type": "tv",
+      "name": "🟢 Yeşil Spor 3",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/yesil_3.png",
+      "posterShape": "landscape",
+      "description": "tabii Spor 3"
+    },
+    {
+      "id": "wiospor_yesil_4",
+      "type": "tv",
+      "name": "🟢 Yeşil Spor 4",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/yesil_4.png",
+      "posterShape": "landscape",
+      "description": "tabii Spor 4"
+    },
+    {
+      "id": "wiospor_yesil_5",
+      "type": "tv",
+      "name": "🟢 Yeşil Spor 5",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/yesil_5.png",
+      "posterShape": "landscape",
+      "description": "tabii Spor 5"
+    },
+    {
+      "id": "wiospor_yesil_6",
+      "type": "tv",
+      "name": "🟢 Yeşil Spor 6",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/yesil_6.png",
+      "posterShape": "landscape",
+      "description": "tabii Spor 6"
+    },
+    {
+      "id": "wiospor_yesil_7",
+      "type": "tv",
+      "name": "🟢 Yeşil Spor 7",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/yesil_7.png",
+      "posterShape": "landscape",
+      "description": "tabii Spor 7"
+    },
+    {
+      "id": "wiospor_turuncu",
+      "type": "tv",
+      "name": "🟠 Turuncu Spor",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/turuncu.png",
+      "posterShape": "landscape",
+      "description": "Tivibu Spor"
+    },
+    {
+      "id": "wiospor_turuncu_1",
+      "type": "tv",
+      "name": "🟠 Turuncu Spor 1",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/turuncu_1.png",
+      "posterShape": "landscape",
+      "description": "Tivibu Spor 1"
+    },
+    {
+      "id": "wiospor_turuncu_2",
+      "type": "tv",
+      "name": "🟠 Turuncu Spor 2",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/turuncu_2.png",
+      "posterShape": "landscape",
+      "description": "Tivibu Spor 2"
+    },
+    {
+      "id": "wiospor_turuncu_3",
+      "type": "tv",
+      "name": "🟠 Turuncu Spor 3",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/turuncu_3.png",
+      "posterShape": "landscape",
+      "description": "Tivibu Spor 3"
+    },
+    {
+      "id": "wiospor_turuncu_4",
+      "type": "tv",
+      "name": "🟠 Turuncu Spor 4",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/turuncu_4.png",
+      "posterShape": "landscape",
+      "description": "Tivibu Spor 4"
+    },
+    {
+      "id": "wiospor_sari_1",
+      "type": "tv",
+      "name": "🟡 Sarı Spor 1",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/sari_1.png",
+      "posterShape": "landscape",
+      "description": "Exxen Spor 1"
+    },
+    {
+      "id": "wiospor_sari_2",
+      "type": "tv",
+      "name": "🟡 Sarı Spor 2",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/sari_2.png",
+      "posterShape": "landscape",
+      "description": "Exxen Spor 2"
+    },
+    {
+      "id": "wiospor_sari_3",
+      "type": "tv",
+      "name": "🟡 Sarı Spor 3",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/sari_3.png",
+      "posterShape": "landscape",
+      "description": "Exxen Spor 3"
+    },
+    {
+      "id": "wiospor_sari_4",
+      "type": "tv",
+      "name": "🟡 Sarı Spor 4",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/sari_4.png",
+      "posterShape": "landscape",
+      "description": "Exxen Spor 4"
+    },
+    {
+      "id": "wiospor_sari_5",
+      "type": "tv",
+      "name": "🟡 Sarı Spor 5",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/sari_5.png",
+      "posterShape": "landscape",
+      "description": "Exxen Spor 5"
+    },
+    {
+      "id": "wiospor_sari_6",
+      "type": "tv",
+      "name": "🟡 Sarı Spor 6",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/sari_6.png",
+      "posterShape": "landscape",
+      "description": "Exxen Spor 6"
+    },
+    {
+      "id": "wiospor_sari_7",
+      "type": "tv",
+      "name": "🟡 Sarı Spor 7",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/sari_7.png",
+      "posterShape": "landscape",
+      "description": "Exxen Spor 7"
+    },
+    {
+      "id": "wiospor_sari_8",
+      "type": "tv",
+      "name": "🟡 Sarı Spor 8",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/sari_8.png",
+      "posterShape": "landscape",
+      "description": "Exxen Spor 8"
+    },
+    {
+      "id": "wiospor_mavi_1",
+      "type": "tv",
+      "name": "🔵 Mavi Spor 1",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/mavi_1.png",
+      "posterShape": "landscape",
+      "description": "S Sport"
+    },
+    {
+      "id": "wiospor_mavi_2",
+      "type": "tv",
+      "name": "🔵 Mavi Spor 2",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/mavi_2.png",
+      "posterShape": "landscape",
+      "description": "S Sport 2"
+    },
+    {
+      "id": "wiospor_mavi_plus_1",
+      "type": "tv",
+      "name": "🔵 Mavi Spor Plus 1",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/mavi_plus_1.png",
+      "posterShape": "landscape",
+      "description": "S Sport Plus 1"
+    },
+    {
+      "id": "wiospor_mavi_plus_2",
+      "type": "tv",
+      "name": "🔵 Mavi Spor Plus 2",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/mavi_plus_2.png",
+      "posterShape": "landscape",
+      "description": "S Sport Plus 2"
+    },
+    {
+      "id": "wiospor_yildiz_euro_1",
+      "type": "tv",
+      "name": "⭐ Yıldız Spor 1",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/yildiz_euro_1.png",
+      "posterShape": "landscape",
+      "description": "Eurosport 1"
+    },
+    {
+      "id": "wiospor_yildiz_euro_2",
+      "type": "tv",
+      "name": "⭐ Yıldız Spor 2",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/yildiz_euro_2.png",
+      "posterShape": "landscape",
+      "description": "Eurosport 2"
+    },
+    {
+      "id": "wiospor_yildiz_smart_1",
+      "type": "tv",
+      "name": "⭐ Yıldız Smart 1",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/yildiz_smart_1.png",
+      "posterShape": "landscape",
+      "description": "Spor Smart"
+    },
+    {
+      "id": "wiospor_yildiz_smart_2",
+      "type": "tv",
+      "name": "⭐ Yıldız Smart 2",
+      "poster": "https://raw.githubusercontent.com/Wiojelt/WioSpor/main/assets/banners/yildiz_smart_2.png",
+      "posterShape": "landscape",
+      "description": "Spor Smart 2"
+    }
+  ]
+}
